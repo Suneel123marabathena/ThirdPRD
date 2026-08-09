@@ -1,0 +1,676 @@
+CAMPUS TRACK - STUDENT ACADEMIC MANAGEMENT SYSTEM
+PSEUDOCODE
+
+START
+
+Create Scanner object
+
+Display CampusTrack welcome screen
+
+
+DO
+
+    --------------------------------------------------
+    STUDENT PROFILE
+    --------------------------------------------------
+
+    Read student ID
+
+    Consume pending newline
+
+    Read student's full name
+
+    Read age
+
+    WHILE age is less than 15 OR age is greater than 35
+        Display invalid age message
+        Read age again
+    END WHILE
+
+    Read email
+
+
+    --------------------------------------------------
+    COURSE SELECTION
+    --------------------------------------------------
+
+    DO
+
+        Display course menu
+
+        Display:
+            1. BCA
+            2. B.Sc Computer Science
+            3. B.E/B.Tech
+            4. MCA
+            5. Other
+
+        Read course choice
+
+        Use SWITCH on course choice
+
+            CASE 1:
+                Set course name = BCA
+                Set base semester fee = 35000
+                BREAK
+
+            CASE 2:
+                Set course name = B.Sc Computer Science
+                Set base semester fee = 30000
+                BREAK
+
+            CASE 3:
+                Set course name = B.E/B.Tech
+                Set base semester fee = 50000
+                BREAK
+
+            CASE 4:
+                Set course name = MCA
+                Set base semester fee = 45000
+                BREAK
+
+            CASE 5:
+                Set course name = Other
+                Set base semester fee = 25000
+                BREAK
+
+            DEFAULT:
+                Display invalid course choice message
+
+        END SWITCH
+
+    WHILE course choice is invalid
+
+
+    --------------------------------------------------
+    SEMESTER
+    --------------------------------------------------
+
+    Read semester
+
+    WHILE semester is less than 1 OR semester is greater than 8
+        Display invalid semester message
+        Read semester again
+    END WHILE
+
+    Consume pending newline
+
+    Read career goal
+
+
+    --------------------------------------------------
+    SUBJECT MARKS
+    --------------------------------------------------
+
+    Read Java marks
+
+    WHILE Java marks are less than 0 OR greater than 100
+        Display invalid marks message
+        Read Java marks again
+    END WHILE
+
+
+    Read SQL marks
+
+    WHILE SQL marks are less than 0 OR greater than 100
+        Display invalid marks message
+        Read SQL marks again
+    END WHILE
+
+
+    Read Web Technology marks
+
+    WHILE Web Technology marks are less than 0 OR greater than 100
+        Display invalid marks message
+        Read Web Technology marks again
+    END WHILE
+
+
+    Read Aptitude marks
+
+    WHILE Aptitude marks are less than 0 OR greater than 100
+        Display invalid marks message
+        Read Aptitude marks again
+    END WHILE
+
+
+    Read Communication marks
+
+    WHILE Communication marks are less than 0 OR greater than 100
+        Display invalid marks message
+        Read Communication marks again
+    END WHILE
+
+
+    --------------------------------------------------
+    TOTAL AND PERCENTAGE
+    --------------------------------------------------
+
+    Calculate:
+
+        Total marks =
+            Java marks
+            + SQL marks
+            + Web Technology marks
+            + Aptitude marks
+            + Communication marks
+
+    Calculate:
+
+        Percentage = (double) Total marks / 5
+
+
+    --------------------------------------------------
+    ACADEMIC RESULT
+    --------------------------------------------------
+
+    IF
+
+        Java marks >= 35
+        AND SQL marks >= 35
+        AND Web Technology marks >= 35
+        AND Aptitude marks >= 35
+        AND Communication marks >= 35
+        AND Percentage >= 40
+
+    THEN
+
+        Set academic result = PASSED
+
+        IF Percentage >= 85
+            Set grade = A+
+
+        ELSE IF Percentage >= 75
+            Set grade = A
+
+        ELSE IF Percentage >= 65
+            Set grade = B
+
+        ELSE IF Percentage >= 50
+            Set grade = C
+
+        ELSE
+            Set grade = D
+
+        END IF
+
+    ELSE
+
+        Set academic result = FAILED
+        Set grade = F
+
+    END IF
+
+
+    --------------------------------------------------
+    ATTENDANCE
+    --------------------------------------------------
+
+    Read total classes conducted
+
+    WHILE total classes are less than 1
+          OR total classes are greater than 300
+
+        Display invalid value message
+        Read total classes again
+
+    END WHILE
+
+
+    Read classes attended
+
+    WHILE classes attended are less than 0
+          OR classes attended are greater than total classes
+
+        Display invalid attendance message
+        Read classes attended again
+
+    END WHILE
+
+
+    Calculate:
+
+        Attendance percentage =
+            ((double) classes attended / total classes) * 100
+
+
+    IF attendance percentage >= 75
+
+        Set attendance status = REGULAR
+
+    ELSE
+
+        Set attendance status = SHORTAGE
+
+    END IF
+
+
+    --------------------------------------------------
+    ASSIGNMENT PROCESSING
+    --------------------------------------------------
+
+    Read number of assignments
+
+    WHILE number of assignments is less than 1
+          OR number of assignments is greater than 10
+
+        Display invalid number message
+        Read number of assignments again
+
+    END WHILE
+
+
+    Set assignment total = 0
+    Set valid assignment count = 0
+
+
+    FOR assignment number = 1
+        TO number of assignments
+
+        Read assignment score
+
+        IF assignment score == -1
+
+            Display assignment entry completed early
+
+            BREAK
+
+        END IF
+
+
+        IF assignment score < -1
+           OR assignment score > 10
+
+            Display invalid score message
+
+            CONTINUE
+
+        END IF
+
+
+        Add assignment score to assignment total
+
+        Increase valid assignment count by 1
+
+        Display assignment accepted message
+
+    END FOR
+
+
+    IF valid assignment count > 0
+
+        Calculate:
+
+            Assignment average =
+                (double) assignment total
+                / valid assignment count
+
+    ELSE
+
+        Set assignment average = 0.00
+
+    END IF
+
+
+    IF valid assignment count > 0
+       AND assignment average >= 5
+
+        Set assignment status = SATISFACTORY
+        Set assignment criteria = PASSED
+
+    ELSE
+
+        Set assignment status = NEEDS IMPROVEMENT
+        Set assignment criteria = FAILED
+
+    END IF
+
+
+    --------------------------------------------------
+    SCHOLARSHIP CALCULATION
+    --------------------------------------------------
+
+    IF academic criteria passed
+       AND percentage >= 85
+       AND attendance percentage >= 85
+
+        Set scholarship percentage = 10
+
+    ELSE IF academic criteria passed
+            AND percentage >= 75
+            AND attendance percentage >= 75
+
+        Set scholarship percentage = 5
+
+    ELSE
+
+        Set scholarship percentage = 0
+
+    END IF
+
+
+    Calculate:
+
+        Scholarship amount =
+            Base semester fee
+            * Scholarship percentage
+            / 100
+
+
+    Calculate:
+
+        Final payable fee =
+            Base semester fee
+            - Scholarship amount
+
+
+    --------------------------------------------------
+    FEE PAYMENT
+    --------------------------------------------------
+
+    Read amount paid
+
+    WHILE amount paid is less than 0
+          OR amount paid is greater than final payable fee
+
+        Display invalid payment message
+        Read amount paid again
+
+    END WHILE
+
+
+    Calculate:
+
+        Fee balance =
+            Final payable fee
+            - amount paid
+
+
+    IF fee balance == 0
+
+        Set fee status = PAID
+
+    ELSE
+
+        Set fee status = PENDING
+
+    END IF
+
+
+    --------------------------------------------------
+    FINAL SEMESTER CLEARANCE
+    --------------------------------------------------
+
+    IF
+
+        Academic criteria passed
+        AND Attendance percentage >= 75
+        AND Assignment criteria passed
+        AND Fee balance == 0
+
+    THEN
+
+        Set final status =
+            CLEARED FOR NEXT SEMESTER
+
+    ELSE
+
+        Set final status =
+            ACTION REQUIRED
+
+    END IF
+
+
+    --------------------------------------------------
+    DISPLAY STUDENT REPORT
+    --------------------------------------------------
+
+    Display student profile
+
+    Display academic summary
+
+    Display:
+        Java marks
+        SQL marks
+        Web Technology marks
+        Aptitude marks
+        Communication marks
+        Total marks
+        Percentage
+        Academic result
+        Grade
+
+    Display attendance summary
+
+    Display:
+        Classes conducted
+        Classes attended
+        Attendance percentage
+        Attendance status
+
+    Display assignment summary
+
+    Display:
+        Valid assignments
+        Assignment total
+        Assignment average
+        Assignment status
+
+    Display fee summary
+
+    Display:
+        Base semester fee
+        Scholarship percentage
+        Scholarship amount
+        Final payable fee
+        Amount paid
+        Fee balance
+        Fee status
+
+    Display final semester clearance status
+
+
+    --------------------------------------------------
+    FAILED CONDITIONS
+    --------------------------------------------------
+
+    Set any failure = FALSE
+
+
+    IF Java marks < 35
+
+        Display:
+            Java marks are below 35
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF SQL marks < 35
+
+        Display:
+            SQL marks are below 35
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF Web Technology marks < 35
+
+        Display:
+            Web Technology marks are below 35
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF Aptitude marks < 35
+
+        Display:
+            Aptitude marks are below 35
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF Communication marks < 35
+
+        Display:
+            Communication marks are below 35
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF Percentage < 40
+
+        Display:
+            Overall percentage is below 40%
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF Attendance percentage < 75
+
+        Display:
+            Attendance is below 75%
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF valid assignment count == 0
+
+        Display:
+            No valid assignment score was entered
+
+        Set any failure = TRUE
+
+    ELSE IF assignment average < 5
+
+        Display:
+            Assignment average is below 5.00
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF Fee balance > 0
+
+        Display:
+            Semester fee is pending
+
+        Set any failure = TRUE
+
+    END IF
+
+
+    IF any failure == FALSE
+
+        Display:
+            Failed Conditions: None
+
+    END IF
+
+
+    --------------------------------------------------
+    RECOMMENDATIONS
+    --------------------------------------------------
+
+    IF any subject mark is below 35
+
+        Display:
+            Revisit the failed subject and complete
+            additional practice.
+
+    END IF
+
+
+    IF Percentage < 40
+
+        Display:
+            Improve overall academic performance.
+
+    END IF
+
+
+    IF Attendance percentage < 75
+
+        Display:
+            Attend classes regularly and clear the
+            attendance shortage.
+
+    END IF
+
+
+    IF assignment criteria failed
+
+        Display:
+            Complete assignments consistently and
+            maintain an average of at least 5.00.
+
+    END IF
+
+
+    IF Fee balance > 0
+
+        Display:
+            Pay the pending semester fee before clearance.
+
+    END IF
+
+
+    IF all conditions passed
+
+        Display:
+            Maintain the current performance in
+            the next semester.
+
+    END IF
+
+
+    --------------------------------------------------
+    PROCESS ANOTHER STUDENT
+    --------------------------------------------------
+
+    Display:
+
+        Do you want to process another student?
+        1. Yes
+        0. No
+
+    Read choice
+
+
+    WHILE choice is not 1 AND choice is not 0
+
+        Display invalid choice message
+
+        Read choice again
+
+    END WHILE
+
+
+WHILE choice == 1
+
+
+--------------------------------------------------
+PROGRAM END
+--------------------------------------------------
+
+Display:
+
+    Thank you for using CampusTrack.
+
+Close Scanner
+
+STOP
