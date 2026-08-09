@@ -1,0 +1,78 @@
+========================================================
+                 STUDENT SEMESTER REPORT
+========================================================
+Student ID                  : STU105
+Student Name                : Sneha Patel
+Age                         : 21
+Email                       : sneha@gmail.com
+Course                      : B.Sc Computer Science
+Semester                    : 4
+Career Goal                 : Become a Data Analyst
+
+---------------- ACADEMIC SUMMARY --------------------
+Java Marks                  : 75
+SQL Marks                   : 80
+Web Technology Marks        : 72
+Aptitude Marks              : 78
+Communication Marks         : 82
+Total Marks                 : 387/500
+Percentage                  : 77.40%
+Academic Result             : PASSED
+Grade                       : A
+
+---------------- ATTENDANCE SUMMARY ------------------
+Classes Conducted           : 100
+Classes Attended            : 85
+Attendance Percentage       : 85.00%
+Attendance Status           : REGULAR
+
+---------------- ASSIGNMENT SUMMARY ------------------
+Valid Assignments           : 2
+Assignment Total            : 14
+Assignment Average          : 7.00
+Valid Assignments           : 2
+Assignment Total            : 14
+Assignment Average          : 7.00
+Assignment Total            : 14
+Assignment Average          : 7.00
+Assignment Average          : 7.00
+Assignment Status           : SATISFACTORY
+
+---------------- FEE SUMMARY -------------------------
+Base Semester Fee           : ?30000.00
+Scholarship Percentage      : 5%
+
+---------------- FEE SUMMARY -------------------------
+Base Semester Fee           : ?30000.00
+Scholarship Percentage      : 5%
+---------------- FEE SUMMARY -------------------------
+Base Semester Fee           : ?30000.00
+Scholarship Percentage      : 5%
+Scholarship Percentage      : 5%
+Scholarship Amount          : ?1500.00
+Final Payable Fee           : ?28500.00
+Amount Paid                 : ?28500.00
+Final Payable Fee           : ?28500.00
+Amount Paid                 : ?28500.00
+Fee Balance                 : ?0.00
+Fee Status                  : PAID
+
+---------------- FINAL STATUS ------------------------
+Fee Balance                 : ?0.00
+Fee Status                  : PAID
+
+---------------- FINAL STATUS ------------------------
+Fee Status                  : PAID
+
+---------------- FINAL STATUS ------------------------
+Semester Clearance          : CLEARED FOR NEXT SEMESTER
+
+Semester Clearance          : CLEARED FOR NEXT SEMESTER
+
+
+---------------- FAILED CONDITIONS -------------------
+None
+
+---------------- RECOMMENDATIONS ---------------------
+- Maintain the current performance in the next semester.
+========================================================
